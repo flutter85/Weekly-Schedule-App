@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shift Roster Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Shift Roster Builder</p>
+        <h1>Shape the week with confidence.</h1>
+        <p class="subhead">
+          Build staff schedules, spot conflicts, and balance hours in one calm,
+          visual workspace.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <p class="panel-title">Quick status</p>
+        <div class="panel-row">
+          <span>Employees</span>
+          <strong id="employeeCount">0</strong>
+        </div>
+        <div class="panel-row">
+          <span>Assignments</span>
+          <strong id="assignmentCount">0</strong>
+        </div>
+        <div id="conflictBadge" class="badge hidden">No conflicts detected</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <div class="card-header">
+          <h2>Employees</h2>
+          <p>Manage your team and roles.</p>
+        </div>
+        <form id="employeeForm" class="stack">
+          <label>
+            <span>Name</span>
+            <input id="employeeName" type="text" placeholder="e.g. Maya Patel" required />
+          </label>
+          <label>
+            <span>Roles (comma separated)</span>
+            <input
+              id="employeeRoles"
+              type="text"
+              placeholder="Cashier, Supervisor"
+              required
+            />
+          </label>
+          <fieldset class="availability">
+            <legend>Unavailable days</legend>
+            <div id="employeeAvailability" class="availability-grid">
+              <label><input type="checkbox" value="0" />Mon</label>
+              <label><input type="checkbox" value="1" />Tue</label>
+              <label><input type="checkbox" value="2" />Wed</label>
+              <label><input type="checkbox" value="3" />Thu</label>
+              <label><input type="checkbox" value="4" />Fri</label>
+              <label><input type="checkbox" value="5" />Sat</label>
+              <label><input type="checkbox" value="6" />Sun</label>
+            </div>
+          </fieldset>
+          <div class="button-row">
+            <button id="employeeSubmit" type="submit" class="primary">
+              Add employee
+            </button>
+            <button id="employeeCancel" type="button" class="ghost hidden">
+              Cancel
+            </button>
+          </div>
+        </form>
+        <div id="employeeList" class="list"></div>
+      </section>
+
+      <section class="card wide">
+        <div class="card-header">
+          <div>
+            <h2>Schedule</h2>
+            <p>Assign shifts and review coverage.</p>
+          </div>
+          <div class="card-actions">
+            <button id="printRoster" type="button" class="ghost">
+              Print
+            </button>
+            <button id="exportCsv" type="button" class="ghost">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <form id="assignmentForm" class="grid-form">
+          <label>
+            <span>Employee</span>
+            <select id="assignmentEmployee" required></select>
+          </label>
+          <label>
+            <span>Day</span>
+            <select id="assignmentDay" required>
+              <option value="0">Monday</option>
+              <option value="1">Tuesday</option>
+              <option value="2">Wednesday</option>
+              <option value="3">Thursday</option>
+              <option value="4">Friday</option>
+              <option value="5">Saturday</option>
+              <option value="6">Sunday</option>
+            </select>
+          </label>
+          <label>
+            <span>Start</span>
+            <input id="assignmentStart" type="time" required />
+          </label>
+          <label>
+            <span>End</span>
+            <input id="assignmentEnd" type="time" required />
+          </label>
+          <div class="button-row">
+            <button id="assignmentSubmit" type="submit" class="primary">
+              Add shift
+            </button>
+            <button id="assignmentCancel" type="button" class="ghost hidden">
+              Cancel
+            </button>
+          </div>
+        </form>
+
+        <div id="scheduleGrid" class="schedule"></div>
+
+        <div class="split">
+          <div>
+            <h3>Assignments</h3>
+            <div id="assignmentList" class="list compact"></div>
+          </div>
+          <div>
+            <h3>Weekly hours</h3>
+            <div id="summaryPanel" class="summary"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
